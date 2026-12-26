@@ -3,21 +3,38 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        <button type="button" aria-label="Toggle navigation menu"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="{{ base_path }}/" class="hp-brand">
+              <span class="hp-brand__mark" aria-hidden="true">HP</span>
+              <span class="hp-brand__text">{{ site.title }}</span>
+            </a>
+          </li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
-              {% else %}
+            {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            {% assign is_active = false %}
+            {% if link.url == '/' and page.url == '/' %}
+              {% assign is_active = true %}
+            {% elsif link.url != '/' and page.url contains link.url %}
+              {% assign is_active = true %}
+            {% endif %}
+            <li class="masthead__menu-item">
+              <a href="{{ domain }}{{ link.url }}"{% if is_active %} class="is-active" aria-current="page"{% endif %}>{{ link.title }}</a>
+            </li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <button type="button" id="hp-theme-toggle" class="hp-theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+        <i class="fas fa-moon hp-icon-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun hp-icon-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </div>

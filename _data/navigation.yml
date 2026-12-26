@@ -1,15 +1,13 @@
-# main links links
+# main navigation links
 main:
+  - title: "About"
+    url: /
 
   - title: "Research"
     url: /research/
 
   - title: "Projects"
     url: /projects/
-        
-  - title: "Blog Posts"
-    url: /year-archive/
-    
+
   - title: "CV"
     url: /cv/
-    

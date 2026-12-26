@@ -1,4 +1,26 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
 
+<script>
+  (function () {
+    var btn = document.getElementById('hp-theme-toggle');
+    var meta = document.getElementById('hp-theme-color-meta');
+    function syncMeta(theme) {
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f8fafc');
+      }
+    }
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
+    syncMeta(current);
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        syncMeta(next);
+        try { localStorage.setItem('hp-theme', next); } catch (e) {}
+      });
+    }
+  })();
+</script>
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}
