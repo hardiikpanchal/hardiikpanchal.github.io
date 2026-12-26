@@ -9,14 +9,11 @@ redirect_from:
 
 {% include base_path %}
 
-<div class="hp-cv-actions">
-  <a class="hp-btn hp-btn--primary hp-btn--sm" href="{{ base_path }}/files/cv.pdf" download="cv.pdf">
-    <i class="fas fa-download" aria-hidden="true"></i> Download
-  </a>
-  <a class="hp-btn hp-btn--ghost hp-btn--sm" href="{{ base_path }}/files/cv.pdf" target="_blank" rel="noopener noreferrer">
-    <i class="fas fa-external-link-alt" aria-hidden="true"></i> Open
-  </a>
-</div>
+<p class="hp-cv-links">
+  <a href="{{ base_path }}/files/cv.pdf" download="cv.pdf">Download</a>
+  <span class="hp-sep" aria-hidden="true">&middot;</span>
+  <a href="{{ base_path }}/files/cv.pdf" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+</p>
 
 <div class="hp-pdf-frame">
   <iframe src="{{ base_path }}/files/cv.pdf#view=FitH" title="CV">

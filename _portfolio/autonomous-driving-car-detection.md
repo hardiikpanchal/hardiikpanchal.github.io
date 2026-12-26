@@ -21,10 +21,7 @@ An object detection project focused on identifying vehicles in autonomous drivin
 - Applied **Transfer Learning** to fine-tune a pre-trained **YOLO CNN** on the **Vehicles-OpenImages** dataset for improved generalization across vehicle categories and viewpoints.
 
 <div class="project-detail-actions">
-  <a class="hp-btn hp-btn--primary" href="https://github.com/hardiikpanchal/WiDS_AutoCarDriving" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-github" aria-hidden="true"></i> View on GitHub
-  </a>
-  <a class="hp-btn hp-btn--ghost" href="{{ site.baseurl }}/projects/">
-    <i class="fas fa-arrow-left" aria-hidden="true"></i> All Projects
-  </a>
+  <a href="https://github.com/hardiikpanchal/WiDS_AutoCarDriving" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a>
+  <span class="hp-sep" aria-hidden="true">&middot;</span>
+  <a href="{{ site.baseurl }}/projects/">&larr; All Projects</a>
 </div>

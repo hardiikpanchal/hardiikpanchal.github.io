@@ -7,46 +7,34 @@ author_profile: true
 
 {% include base_path %}
 
-<p class="hp-page-intro">
-  Selected technical projects spanning <strong>reinforcement learning</strong>, <strong>computer vision</strong>, and <strong>computer architecture</strong>. Source code is linked directly on GitHub.
-</p>
-
 <div class="hp-projects-list">
   {% assign sorted_projects = site.portfolio | sort: "order" %}
   {% for project in sorted_projects %}
-    <article class="hp-card hp-project-card">
-      <div class="hp-project-card__top">
-        <span class="hp-badge">{{ project.category }}</span>
-        {% if project.highlight %}
-          <span class="hp-highlight">{{ project.highlight }}</span>
+    <article class="hp-project-item">
+      <div class="hp-project-item__header">
+        <h2 class="hp-project-item__title">
+          <a href="{{ base_path }}{{ project.url }}">{{ project.title }}</a>
+        </h2>
+        {% if project.category %}
+          <span class="hp-project-item__category">{{ project.category }}</span>
         {% endif %}
       </div>
 
-      <h2 class="hp-project-card__title">
-        <a href="{{ base_path }}{{ project.url }}">{{ project.title }}</a>
-      </h2>
-
-      <div class="hp-project-card__body">
+      <div class="hp-project-item__body">
         {{ project.content | split: '<div class="project-detail-actions">' | first }}
       </div>
 
       {% if project.tags %}
-        <div class="hp-chips hp-chips--sm">
-          {% for tag in project.tags %}
-            <span class="hp-chip hp-chip--muted">{{ tag }}</span>
-          {% endfor %}
-        </div>
+        <p class="hp-project-item__tags">{{ project.tags | join: " · " }}</p>
       {% endif %}
 
-      <div class="hp-project-card__actions">
+      <div class="hp-project-item__links">
         {% if project.github_url %}
-          <a class="hp-btn hp-btn--primary hp-btn--sm" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-github" aria-hidden="true"></i> GitHub Repository
+          <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
           </a>
         {% endif %}
-        <a class="hp-btn hp-btn--ghost hp-btn--sm" href="{{ base_path }}{{ project.url }}">
-          View Details <i class="fas fa-arrow-right" aria-hidden="true"></i>
-        </a>
+        <a href="{{ base_path }}{{ project.url }}">Details &rarr;</a>
       </div>
     </article>
   {% endfor %}

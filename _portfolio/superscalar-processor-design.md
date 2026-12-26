@@ -21,10 +21,7 @@ Designed and verified a **6-stage, 2-way out-of-order 16-bit superscalar RISC pr
 - Built and verified the **register file**, **reservation station**, and **reorder buffer (ROB)** in **VHDL** using **Quartus Prime**.
 
 <div class="project-detail-actions">
-  <a class="hp-btn hp-btn--primary" href="https://github.com/hardiikpanchal/IITB-RISC-Multicycle" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-github" aria-hidden="true"></i> View on GitHub
-  </a>
-  <a class="hp-btn hp-btn--ghost" href="{{ site.baseurl }}/projects/">
-    <i class="fas fa-arrow-left" aria-hidden="true"></i> All Projects
-  </a>
+  <a href="https://github.com/hardiikpanchal/IITB-RISC-Multicycle" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a>
+  <span class="hp-sep" aria-hidden="true">&middot;</span>
+  <a href="{{ site.baseurl }}/projects/">&larr; All Projects</a>
 </div>
