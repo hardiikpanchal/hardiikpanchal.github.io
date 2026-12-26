@@ -16,12 +16,37 @@
 
 <script>
   (function () {
+    function applyTheme(theme) {
+      var val = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', val);
+      document.documentElement.classList.toggle('hp-dark', val === 'dark');
+      if (document.body) {
+        document.body.setAttribute('data-theme', val);
+        document.body.classList.toggle('hp-dark', val === 'dark');
+      }
+      var meta = document.getElementById('hp-theme-color-meta');
+      if (meta) {
+        meta.setAttribute('content', val === 'dark' ? '#0b1120' : '#f8fafc');
+      }
+    }
+    window.hpApplyTheme = applyTheme;
+    window.hpToggleTheme = function () {
+      var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('hp-theme', next); } catch (e) {}
+      return next;
+    };
+    var initial = 'light';
     try {
       var saved = localStorage.getItem('hp-theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = saved ? saved : (prefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
+      if (saved === 'dark' || saved === 'light') {
+        initial = saved;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        initial = 'dark';
+      }
     } catch (e) {}
+    applyTheme(initial);
   })();
 </script>
 

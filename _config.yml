@@ -19,7 +19,6 @@ breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 future                   : true
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : false #change to true to add link to talkmap on talks page
 comments:
   provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
   disqus:
@@ -82,7 +81,7 @@ analytics:
 author:
   name             : "Hardik Panchal"
   avatar           : "profile.jpg"
-  bio              : "Senior ML Research Engineer at Qualcomm · IIT Bombay '24"
+  bio              : "Senior ML Research Engineer at Qualcomm"
   location         : "Bengaluru, India"
   employer         :
   # pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"

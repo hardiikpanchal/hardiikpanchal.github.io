@@ -3,8 +3,6 @@
 <div class="hp-footer">
   <div class="hp-footer__left">
     <span class="hp-footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}</span>
-    <span class="hp-footer__sep" aria-hidden="true">·</span>
-    <span class="hp-footer__loc">Bengaluru, India</span>
   </div>
   <div class="hp-footer__links">
     {% if site.author.github %}
@@ -16,6 +14,5 @@
     {% if site.author.email %}
       <a href="mailto:{{ site.author.email }}" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
     {% endif %}
-    <a href="{{ base_path }}/cv/"><i class="fas fa-file-pdf" aria-hidden="true"></i> CV</a>
   </div>
 </div>

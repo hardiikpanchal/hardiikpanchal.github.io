@@ -16,9 +16,12 @@ redirect_from:
     <span class="hp-dot" aria-hidden="true"></span>
     Senior ML Research Engineer · Qualcomm, Bengaluru
   </div>
-  <h1 class="hp-hero__title">Building Generative AI &amp; Agentic Systems for Silicon Design</h1>
+  <h1 class="hp-hero__title">About Me</h1>
   <p class="hp-hero__lead">
-    I am <strong>Hardik Panchal</strong>, a Senior ML Research Engineer at <strong>Qualcomm</strong> applying machine learning, diffusion models, reinforcement learning, and agentic frameworks to Physical Design (EDA) challenges. I graduated from the <a href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology Bombay</a> (2024) with a B.Tech. (Honours) in Electrical Engineering and a Minor in Computer Science &amp; Engineering (CGPA 9.02).
+    I'm a Machine Learning Research Engineer at Qualcomm, where I work on bringing cutting-edge ML research into practical engineering applications. My work focuses on exploring how AI can address complex challenges in semiconductor design, with contributions spanning foundational models, Generative AI, and intelligent automation. I've had the opportunity to build and deploy ML-driven solutions that significantly accelerate engineering workflows, with my contributions recognized through a Qualcomm Distinguished Solution for an Invention Disclosure (IDF) and the Qualcomm Impact Award.
+  </p>
+  <p class="hp-hero__lead">
+    I'm driven by curiosity, enjoy exploring ideas at the intersection of research and engineering, and am particularly excited by the evolving possibilities of AI and its potential to solve problems that were previously difficult to tackle.
   </p>
   <div class="hp-hero__actions">
     <a class="hp-btn hp-btn--primary" href="{{ base_path }}/cv/">
@@ -27,28 +30,6 @@ redirect_from:
     <a class="hp-btn hp-btn--secondary" href="{{ base_path }}/projects/">
       <i class="fas fa-code-branch" aria-hidden="true"></i> Explore Projects
     </a>
-    <a class="hp-btn hp-btn--ghost" href="{{ base_path }}/research/">
-      <i class="fas fa-flask" aria-hidden="true"></i> Research &amp; Work
-    </a>
-  </div>
-</section>
-
-<section class="hp-stats" aria-label="Key highlights">
-  <div class="hp-stat">
-    <span class="hp-stat__value">Weeks → 1 Day</span>
-    <span class="hp-stat__label">Macro placement iteration via deployed GenAI tool</span>
-  </div>
-  <div class="hp-stat">
-    <span class="hp-stat__value">50%+</span>
-    <span class="hp-stat__label">Subsystems covered (multimedia, GPU, modem)</span>
-  </div>
-  <div class="hp-stat">
-    <span class="hp-stat__value">9.02 CGPA</span>
-    <span class="hp-stat__label">IIT Bombay · Perfect 10 SPI in Sem 7 &amp; 8</span>
-  </div>
-  <div class="hp-stat">
-    <span class="hp-stat__value">AIR 1542</span>
-    <span class="hp-stat__label">IIT-JEE Advanced (0.15M candidates)</span>
   </div>
 </section>
 

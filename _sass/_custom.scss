@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   --hp-bg: #f8fafc;
   --hp-surface: #ffffff;
   --hp-surface-alt: #f1f5f9;
@@ -29,7 +30,10 @@
   --hp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+html.hp-dark,
+body.hp-dark {
+  color-scheme: dark;
   --hp-bg: #0b1120;
   --hp-surface: #111827;
   --hp-surface-alt: #1e293b;
@@ -63,14 +67,26 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  background-color: var(--hp-bg);
-  color: var(--hp-text-secondary);
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--hp-bg) !important;
+  color: var(--hp-text-secondary) !important;
   font-family: var(--hp-font-sans);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme="dark"],
+html.hp-dark {
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] body,
+body.hp-dark {
+  background-color: #0b1120 !important;
+  color: #cbd5e1 !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -147,7 +163,7 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
 
 .greedy-nav {
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: 0 !important;
   background: transparent;
 }
 
@@ -254,7 +270,8 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
   box-shadow: 0 2px 8px rgba(29, 78, 216, 0.28);
 }
 
-[data-theme="dark"] .hp-brand__mark {
+[data-theme="dark"] .hp-brand__mark,
+html.hp-dark .hp-brand__mark {
   color: #0b1120;
 }
 
@@ -267,6 +284,8 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
 }
 
 .hp-theme-toggle {
+  position: relative;
+  z-index: 60;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -279,7 +298,13 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
   background: var(--hp-surface);
   color: var(--hp-text-secondary);
   cursor: pointer;
+  pointer-events: auto;
   transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.hp-theme-toggle svg {
+  display: block;
+  pointer-events: none;
 }
 
 .hp-theme-toggle:hover {
@@ -289,15 +314,21 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
 }
 
 .hp-icon-sun {
-  display: none;
+  display: none !important;
 }
 
-[data-theme="dark"] .hp-icon-moon {
-  display: none;
+.hp-icon-moon {
+  display: block !important;
 }
 
-[data-theme="dark"] .hp-icon-sun {
-  display: inline-block;
+[data-theme="dark"] .hp-icon-moon,
+html.hp-dark .hp-icon-moon {
+  display: none !important;
+}
+
+[data-theme="dark"] .hp-icon-sun,
+html.hp-dark .hp-icon-sun {
+  display: block !important;
 }
 
 /* ==========================================================================
@@ -501,19 +532,6 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
   color: var(--hp-accent);
 }
 
-.hp-profile-cta {
-  display: none;
-  margin-top: 1.1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--hp-border);
-}
-
-@media (min-width: 925px) {
-  .hp-profile-cta {
-    display: block;
-  }
-}
-
 /* ==========================================================================
    PAGE HEADERS & CONTENT
    ========================================================================== */
@@ -692,11 +710,13 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
   box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
 }
 
-[data-theme="dark"] .hp-btn--primary {
+[data-theme="dark"] .hp-btn--primary,
+html.hp-dark .hp-btn--primary {
   color: #0b1120 !important;
 }
 
-[data-theme="dark"] .hp-btn--primary:hover {
+[data-theme="dark"] .hp-btn--primary:hover,
+html.hp-dark .hp-btn--primary:hover {
   color: #0b1120 !important;
 }
 
@@ -1225,33 +1245,12 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
    CV TOOLBAR & PDF VIEWER
    ========================================================================== */
 
-.hp-cv-toolbar {
+.hp-cv-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  background: var(--hp-surface);
-  border: 1px solid var(--hp-border);
-  border-radius: var(--hp-radius);
-  padding: 0.9rem 1.15rem;
-  margin-bottom: 1rem;
-  box-shadow: var(--hp-shadow-sm);
-}
-
-.hp-cv-toolbar__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.88rem;
-  color: var(--hp-text-muted);
-}
-
-.hp-cv-toolbar__actions {
-  display: flex;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.55rem;
+  margin-bottom: 0.85rem;
 }
 
 .hp-pdf-frame {
@@ -1260,7 +1259,7 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, tr
   overflow: hidden;
   background: var(--hp-surface);
   box-shadow: var(--hp-shadow-md);
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
 }
 
 .hp-pdf-frame iframe {
